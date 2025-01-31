@@ -5,9 +5,9 @@ A `Composition` object manages the entire state of a video project and serves as
 To begin, import the `Composition` class from `@diffusionstudio/core` and create a new instance:
 
 ```typescript
-import { Composition } from '@diffusionstudio/core';
+import * as core from '@diffusionstudio/core';
 
-const composition = new Composition();
+const composition = new core.Composition();
 ```
 
 When constructing a `Composition`, you can pass various options. Here are the default values:
