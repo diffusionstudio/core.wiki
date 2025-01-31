@@ -11,16 +11,16 @@ Tracks serve as an abstraction layer in Diffusion Studio, providing three key fu
 Similar to clips, tracks are typed. For instance, you can create a `TextTrack`, which is designed to hold only `TextClips` or classes derived from `TextClip` (e.g. `RichTextClip`):
 
 ```typescript
-import { TextTrack } from '@diffusionstudio/core';
+import * as core from '@diffusionstudio/core';
 
-const track = new TextTrack();
+const track = new core.TextTrack();
 ```
 
 You can now add clips to the track, but it's important to note that clips cannot overlap.
 
 ```typescript
 await track.add(
-  new TextClip({
+  new core.TextClip({
     text: 'Hello',
     delay: 0, // Default delay
     duration: 30,
@@ -28,7 +28,7 @@ await track.add(
 );
 
 await track.add(
-  new TextClip({
+  new core.TextClip({
     text: 'World',
     delay: 31,
     duration: 60,
@@ -41,9 +41,7 @@ If clips overlap, Diffusion Studio will automatically adjust the start/stop time
 You can render a track by adding it to a composition:
 
 ```typescript
-import { Composition } from '@diffusionstudio/core';
-
-const composition = new Composition();
+const composition = new core.Composition();
 
 composition.insertTrack(track);
 ```
@@ -87,11 +85,11 @@ The `CaptionTrack` class provides specialized features for managing captions of 
 To begin, you need an `AudioClip` or `VideoClip` with an assigned transcript. For demonstration, we'll use a `MediaClip`, which is a base class for these types:
 
 ```typescript
-import { Transcript, MediaClip } from '@diffusionstudio/core';
+import * as core from '@diffusionstudio/core';
 
-const transcript = new Transcript(); // Assume this is populated with data
+const transcript = new core.Transcript(); // Assume this is populated with data
 
-const clip = new MediaClip({ transcript });
+const clip = new core.MediaClip({ transcript });
 ```
 
 You can then create captions from the `MediaClip` using a `CaptionTrack`:
