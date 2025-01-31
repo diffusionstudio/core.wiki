@@ -33,12 +33,12 @@ You can also manually create a `Transcript` instance:
 ```typescript
 import * as core from '@diffusionstudio/core';
 
-const transcript = new core.Transcript(
-  new core.WordGroup(
+const transcript = new core.Transcript([
+  new core.WordGroup([
     new core.Word('Hello', 0, 300),
     new core.Word('World', 320, 600),
-  )
-);
+  ])
+]);
 ```
 
 ## Utility Methods
@@ -72,3 +72,4 @@ Those are the available options for iteration:
 - `count`: iterate by word count
 - `duration`: iterate by group duration
 - `length`: iterate by the number of characters
+
